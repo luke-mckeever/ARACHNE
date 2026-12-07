@@ -731,6 +731,63 @@ const riskOf = (id) => risk(S.results.get(id));
 function riskBadge(rk, big = false) {
   return `<span class="risk g-${rk.grade} ${big ? "big" : ""}" title="${rk.rated ? `${rk.t.malicious} malicious · ${rk.t.suspicious} suspicious · ${rk.t.clean} clean of ${rk.rated} sources with a verdict` : "No source gave a verdict yet"}"><b>${rk.score ?? "–"}</b><span>${esc(rk.label)}</span></span>`;
 }
+// "i" button beside the big risk badge: opens a window that shows how this IOC's score was worked out
+const RISK_INFO_ICON = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></svg>';
+let riskInfoId = null;
+function riskInfoButton(id) {
+  return `<button class="risk-info" data-riskinfo="${esc(id)}" title="How is this score calculated?" aria-label="How is this score calculated?">${RISK_INFO_ICON}</button>`;
+}
+function riskInfoHTML(id) {
+  const n = S.nodes.get(id), res = S.results.get(id) || {}, rk = risk(res), t = rk.t;
+  const busy = S.busy.get(id)?.size || 0;
+  const share = rk.rated ? (t.malicious + 0.5 * t.suspicious) / rk.rated : 0;
+  const floor = t.malicious ? 50 : t.suspicious ? 25 : 0, pct = +(share * 100).toFixed(1);
+  const left = t.info + t.nodata + t.nokey + t.failed;
+  const step = (no, title, body, extra = "") => `<li><i>${no}</i><div><b>${title}</b><p>${body}</p>${extra}</div></li>`;
+  const steps = rk.rated ? `<ol class="ri-steps">
+    ${step(1, "Count the verdicts", `${t.malicious} malicious, ${t.suspicious} suspicious and ${t.clean} clean`, left ? `<p class="dim">${left === 1 ? "1 other source gave no verdict (info only, no data, failed or needs a key), so it doesn't count." : `${left} other sources gave no verdict (info only, no data, failed or needs a key), so they don't count.`}</p>` : "")}
+    ${step(2, "Set a starting floor", t.malicious ? "At least one source says malicious, so the score starts at 50." : t.suspicious ? "No source says malicious but at least one says suspicious, so the score starts at 25." : "No source flags it, so the score starts at 0.")}
+    ${step(3, "Work out the share that flag it", "Malicious counts as 1, suspicious as ½ and clean as 0, divided by the number of sources with a verdict.", `<code translate="no">(${t.malicious} + ½ × ${t.suspicious}) ÷ ${rk.rated} = ${pct}%</code>`)}
+    ${step(4, "Fill the rest of the scale", "The share fills the space between the floor and 100.", `<code translate="no">${floor} + (100 − ${floor}) × ${pct}% = ${rk.score}</code>`)}
+  </ol>` : `<div class="empty-note">${busy ? "Waiting for a source to give a verdict." : "No source gave a verdict yet, so there is no score."}</div>`;
+  const bands = [["clean", "Clean", "0"], ["low", "Low", "1–34"], ["medium", "Medium", "35–59"], ["high", "High", "60–79"], ["critical", "Critical", "80–100"]];
+  const bandHTML = `<div class="ri-bands">${bands.map(([g, label, range]) => `<div class="g-${g} ${rk.grade === g ? "on" : ""}"><b>${label}</b><span translate="no">${range}</span></div>`).join("")}</div>`;
+  const W = { malicious: "1", suspicious: "½", clean: "0" };
+  const rows = Object.entries(res).filter(([, r]) => r.status === "ok" && VLABEL[r.verdict])
+    .sort((a, c) => (VRANK[c[1].verdict] || 0) - (VRANK[a[1].verdict] || 0) || modLabel(a[0]).localeCompare(modLabel(c[0])));
+  const other = Object.keys(res).filter((m) => !rows.some(([x]) => x === m)).map(modLabel).sort();
+  const table = rows.length ? `<h3>Sources with a verdict <em>${rows.length}</em></h3>
+    <div class="tbl-wrap"><table class="ri-tbl"><thead><tr><th>Source</th><th>Verdict</th><th>Counts as</th><th>Own score</th></tr></thead><tbody>
+    ${rows.map(([m, r]) => `<tr><td>${esc(modLabel(m))}</td><td>${vbadge(r.verdict)}</td><td class="w" translate="no">${W[r.verdict]}</td><td class="dim">${r.score != null ? esc(r.score) : "–"}</td></tr>`).join("")}
+    </tbody></table></div>${other.length ? `<p class="ri-other"><span>Not counted:</span> <span translate="no">${esc(other.join(", "))}</span></p>` : ""}` : "";
+  return `<div class="ri-top">${riskBadge(rk, true)}<div><b translate="no">${esc(n?.value || "")}</b><span>${rk.rated ? `${rk.rated} of ${Object.keys(res).length} sources gave a verdict` : ""}</span>${busy ? `<span><span class="spinner"></span> ${busy} still running, the score may change</span>` : ""}</div></div>
+    <h3>How this score was worked out</h3>${steps}
+    <h3>Risk levels</h3>${bandHTML}
+    ${table}
+    <p class="ri-note">Every source has the same weight. A source's own score (for example a detection count or confidence) is shown for reference only: the overall score uses just its verdict. One malicious verdict is enough for at least Medium, because a single trusted blocklist hit matters even when other sources haven't seen the IOC.</p>`;
+}
+function riskInfoModal() {
+  let m = document.getElementById("riskInfoModal");
+  if (m) return m;
+  m = document.createElement("div");
+  m.className = "modal";
+  m.id = "riskInfoModal";
+  m.innerHTML = `<div class="modal-box sm ri-box"><div class="modal-h"><h2>Risk score</h2>
+    <button class="icon-btn" data-close title="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="modal-b" id="riskInfoBody"></div></div>`;
+  document.body.append(m);
+  m.onclose = () => { riskInfoId = null; };
+  m.addEventListener("mousedown", (e) => { if (e.target === m || e.target.closest("[data-close]")) { m.classList.remove("open"); riskInfoId = null; } });
+  return m;
+}
+function openRiskInfo(id) { riskInfoId = id; riskInfoModal().classList.add("open"); refreshRiskInfo(); }
+function refreshRiskInfo() {
+  if (!riskInfoId || !document.getElementById("riskInfoModal")?.classList.contains("open")) return;
+  if (!S.nodes.has(riskInfoId)) { document.getElementById("riskInfoModal").classList.remove("open"); riskInfoId = null; return; }
+  const b = document.getElementById("riskInfoBody"), st = b.scrollTop;
+  b.innerHTML = riskInfoHTML(riskInfoId);
+  b.scrollTop = st;
+}
 // how old a lookup is; cached results keep the time they were first fetched
 function ago(ts) {
   if (!ts) return "";
@@ -783,6 +840,7 @@ function renderReport() {
   box.innerHTML = reportHTML();
   wrap.scrollTop = st;
   window.Exposure?.refresh();
+  refreshRiskInfo();
   if (f != null) { const i = $("[data-sumfilter]", box); if (i) { i.focus(); i.setSelectionRange(f, f); } }
 }
 function seedNodes() { return [...S.nodes.values()].filter((n) => n.root); }
@@ -814,7 +872,7 @@ function reportHTML() {
       <div class="d-top">${tchip(n.type)}${n.root ? '<span class="vbadge">submitted</span>' : '<span class="vbadge">related</span>'}${n.noise ? '<span class="vbadge" title="Matches the noise filter">noise</span>' : ""}${n.private ? '<span class="vbadge">private</span>' : ""}</div>
       <div class="d-val rep-val"><span>${esc(n.value)}</span><button class="icon-btn" data-copy="${esc(n.value)}" title="Copy">${ICON.copy}</button></div>
       ${n.label && n.label !== n.value ? `<div class="d-sub">${esc(n.label)}</div>` : ""}
-      <div class="rep-verdict">${riskBadge(rk, true)}<span class="rep-vscore">${rk.rated ? `overall risk from ${rk.rated} source verdict${rk.rated === 1 ? "" : "s"}` : done || busy.size ? "waiting for a source to give a verdict" : ""}</span></div>
+      <div class="rep-verdict">${riskBadge(rk, true)}${riskInfoButton(n.id)}<span class="rep-vscore">${rk.rated ? `overall risk from ${rk.rated} source verdict${rk.rated === 1 ? "" : "s"}` : done || busy.size ? "waiting for a source to give a verdict" : ""}</span></div>
       ${n.tags.length ? `<div class="tags">${n.tags.slice(0, 16).map((x) => `<span class="tag">${esc(x)}</span>`).join("")}${n.tags.length > 16 ? `<span class="tag">+${n.tags.length - 16}</span>` : ""}</div>` : ""}
       <div class="d-actions">
         <button class="btn sm rep-graph" data-view="graph" title="Open the pivot graph">${ICON.graph}Open graph</button>
@@ -1659,6 +1717,7 @@ function bind() {
     const os = t.closest("[data-open-settings]"); if (os) { e.preventDefault(); return openSettings(os.dataset.openSettings); }
     const vw = t.closest("[data-view]"); if (vw) return setView(vw.dataset.view);
     const cp = t.closest("[data-copy]"); if (cp) return copy(cp.dataset.copy);
+    const ri = t.closest("[data-riskinfo]"); if (ri) { e.stopPropagation(); return openRiskInfo(ri.dataset.riskinfo); }
     const rr = t.closest("[data-rerun]"); if (rr) { e.stopPropagation(); return pivot(subjectId(), { modules: [rr.dataset.rerun], force: true }); }
     const rs = t.closest("[data-rescan]"); if (rs) return pivot(rs.dataset.rescan, { force: true });
     const sc = t.closest("[data-scan]"); if (sc) { e.stopPropagation(); return scanMany([sc.dataset.scan]); }

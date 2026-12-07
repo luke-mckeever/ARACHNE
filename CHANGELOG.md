@@ -8,6 +8,18 @@ All notable changes to ARACHNE. Versions follow [Semantic Versioning](https://se
 
 Each release is tagged in git as `vX.Y.Z`. The running version is shown at the bottom right of the app and printed when the server starts.
 
+## [2.16.0] - 2026-12-07
+
+### Added
+- **How the risk score is calculated.** A small **i** button next to the risk score at the top of every report opens a window that explains that IOC's score step by step:
+  - how many sources said malicious, suspicious and clean (and how many gave no verdict, so don't count);
+  - the starting floor (50 if any source says malicious, 25 if any says suspicious, else 0);
+  - the share of sources that flag it, with the sum written out, for example `(4 + ½ × 2) ÷ 7 = 71.4%`;
+  - the final score, for example `50 + (100 − 50) × 71.4% = 86`;
+  - the risk levels (Clean 0, Low 1–34, Medium 35–59, High 60–79, Critical 80–100) with this IOC's level marked;
+  - a table of every source with a verdict, what it counts as (1, ½ or 0) and the source's own score for reference, plus the sources that were not counted.
+- The window updates while a scan is still running. Translated into all 10 other languages.
+
 ## [2.15.0] - 2026-11-18
 
 ### Added
