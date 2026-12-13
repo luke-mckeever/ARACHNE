@@ -1017,9 +1017,13 @@ function accountsHTML(n, busy) {
     const site = (o.label || "").split(": ")[0];
     const meta = cat.get(site.toLowerCase()) || ACCT_REL[rel] || rel.replace(/_/g, " ");
     const safe = /^https?:\/\//i.test(o.value);
-    return `<div class="acct" data-goto="${esc(o.id)}" title="${esc(o.value + (via ? "\n" + window.t("via username {name}", { name: via }) : ""))}">${Accounts.iconHTML(m)}
-      <div class="acct-txt"><b>${esc(m.name)}</b><span class="acct-h" translate="no">${esc(m.handle)}</span><span class="acct-m">${esc(meta)}</span></div>
-      ${safe ? `<a class="icon-btn acct-open" href="${esc(o.value)}" target="_blank" rel="noopener noreferrer nofollow" title="Open profile" aria-label="Open profile">${ICON.link}</a>` : ""}</div>`;
+    // a click opens the profile in a new tab (never a new scan); only http(s) links are made clickable
+    const tip = esc(o.value + (via ? "\n" + window.t("via username {name}", { name: via }) : ""));
+    const inner = `${Accounts.iconHTML(m)}
+      <div class="acct-txt"><b>${esc(m.name)}</b><span class="acct-h" translate="no">${esc(m.handle)}</span><span class="acct-m">${esc(meta)}</span></div>`;
+    return safe
+      ? `<a class="acct" href="${esc(o.value)}" target="_blank" rel="noopener noreferrer nofollow" title="${tip}" aria-label="${esc(window.t("Open profile") + ": " + m.name + " " + m.handle)}">${inner}<span class="acct-open" aria-hidden="true">${ICON.link}</span></a>`
+      : `<div class="acct" title="${tip}">${inner}</div>`;
   };
   return `<div class="rep-sec acct-sec"><h3>Accounts found <em>${list.length}</em>${platforms !== list.length ? `<span class="acct-sub">${window.t("on {n} platforms", { n: platforms })}</span>` : ""}${busy.size ? '<span class="spinner"></span>' : ""}</h3>
     <div class="acct-grid">${list.map(card).join("")}</div></div>`;
@@ -1345,6 +1349,15 @@ function groupMenu(gid, ev) {
     { label: `Hide all ${ids.length}`, icon: ICON.hide, action: () => { ids.forEach((id) => S.hiddenNodes.add(id)); applyFilters(); renderList(); } },
     { label: "Remove from scan", icon: ICON.trash, action: () => removeNodes(ids) },
   ], ev, g.data("label"));
+}
+// the logo / name top left: back to a blank scan home page. A running scan keeps running and stays in History.
+function goHome() {
+  closeMenus();
+  if (S.scanId || S.nodes.size) resetScan();
+  history.replaceState(null, "", location.pathname);
+  $("#seedInput").value = ""; $("#typeSel").value = "auto"; updateDetect();
+  setView("report");
+  $("#seedInput").focus();
 }
 async function clearAll() {
   if (!S.nodes.size && !S.scanId) return toast("The web is already empty");
@@ -1687,6 +1700,12 @@ function bind() {
   $("#addBtn").onclick = () => startScan(true);
   $("#stopBtn").onclick = () => S.scanId && api(`/api/scan/${S.scanId}/stop`, { body: {} });
   $("#seedInput").oninput = updateDetect;
+  const brand = $("#topbar .brand") || $(".brand");
+  if (brand) {
+    Object.assign(brand, { tabIndex: 0, onclick: goHome, onkeydown: (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); goHome(); } } });
+    brand.setAttribute("role", "link"); brand.setAttribute("aria-label", window.t ? window.t("New scan") : "New scan");
+    brand.classList.add("brand-home");
+  }
   $("#typeSel").onchange = updateDetect;
   $("#historyBtn").onclick = openHistory;
   $("#keysBtn").onclick = openShortcuts;

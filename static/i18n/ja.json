@@ -838,5 +838,6 @@
 "Not counted:": "数えていないソース:",
 "Every source has the same weight. A source's own score (for example a detection count or confidence) is shown for reference only: the overall score uses just its verdict. One malicious verdict is enough for at least Medium, because a single trusted blocklist hit matters even when other sources haven't seen the IOC.": "すべてのソースの重みは同じです。ソース自身のスコア（検出数や信頼度など）は参考として表示しているだけで、総合スコアには判定だけを使います。悪意ありの判定が 1 件あれば少なくとも「中」になります。信頼できるブロックリストでの一致は、ほかのソースがその IOC を見ていなくても重要だからです。",
 "Close": "閉じる",
-"Sources with a verdict": "判定を出したソース"
+"Sources with a verdict": "判定を出したソース",
+"New scan": "新しいスキャン"
 }

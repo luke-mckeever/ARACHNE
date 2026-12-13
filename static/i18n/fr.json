@@ -838,5 +838,6 @@
 "Not counted:": "Non comptées :",
 "Every source has the same weight. A source's own score (for example a detection count or confidence) is shown for reference only: the overall score uses just its verdict. One malicious verdict is enough for at least Medium, because a single trusted blocklist hit matters even when other sources haven't seen the IOC.": "Chaque source a le même poids. Le score propre d'une source (par exemple un nombre de détections ou une confiance) est affiché pour information : le score global n'utilise que son verdict. Un seul verdict malveillant suffit pour au moins Moyen, car une correspondance sur une liste de blocage fiable compte même si d'autres sources n'ont pas vu l'IOC.",
 "Close": "Fermer",
-"Sources with a verdict": "Sources avec un verdict"
+"Sources with a verdict": "Sources avec un verdict",
+"New scan": "Nouvelle analyse"
 }

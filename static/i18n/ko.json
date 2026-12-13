@@ -838,5 +838,6 @@
 "Not counted:": "계산 제외:",
 "Every source has the same weight. A source's own score (for example a detection count or confidence) is shown for reference only: the overall score uses just its verdict. One malicious verdict is enough for at least Medium, because a single trusted blocklist hit matters even when other sources haven't seen the IOC.": "모든 출처의 가중치는 같습니다. 출처 자체 점수(예: 탐지 수 또는 신뢰도)는 참고용으로만 표시되며 전체 점수에는 판정만 사용됩니다. 악성 판정이 하나만 있어도 최소 보통이 됩니다. 신뢰할 수 있는 차단 목록에 걸리면 다른 출처가 그 IOC를 보지 못했더라도 중요하기 때문입니다.",
 "Close": "닫기",
-"Sources with a verdict": "판정을 낸 출처"
+"Sources with a verdict": "판정을 낸 출처",
+"New scan": "새 스캔"
 }

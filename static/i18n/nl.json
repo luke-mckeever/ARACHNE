@@ -838,5 +838,6 @@
 "Not counted:": "Niet geteld:",
 "Every source has the same weight. A source's own score (for example a detection count or confidence) is shown for reference only: the overall score uses just its verdict. One malicious verdict is enough for at least Medium, because a single trusted blocklist hit matters even when other sources haven't seen the IOC.": "Elke bron weegt even zwaar. De eigen score van een bron (bijvoorbeeld een aantal detecties of een betrouwbaarheid) staat er alleen ter referentie: de totaalscore gebruikt alleen het oordeel. Eén kwaadaardig oordeel is genoeg voor minstens Gemiddeld, omdat een treffer op een betrouwbare blokkeerlijst telt, ook als andere bronnen de IOC niet kennen.",
 "Close": "Sluiten",
-"Sources with a verdict": "Bronnen met een oordeel"
+"Sources with a verdict": "Bronnen met een oordeel",
+"New scan": "Nieuwe scan"
 }

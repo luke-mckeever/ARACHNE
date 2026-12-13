@@ -838,5 +838,6 @@
 "Not counted:": "未计入：",
 "Every source has the same weight. A source's own score (for example a detection count or confidence) is shown for reference only: the overall score uses just its verdict. One malicious verdict is enough for at least Medium, because a single trusted blocklist hit matters even when other sources haven't seen the IOC.": "每个来源的权重相同。来源自身的评分（例如检出数或置信度）仅供参考：总体评分只使用它的判定。只要有一个恶意判定，至少就是“中”，因为可信黑名单的命中很重要，即使其他来源没见过该 IOC。",
 "Close": "关闭",
-"Sources with a verdict": "给出判定的来源"
+"Sources with a verdict": "给出判定的来源",
+"New scan": "新扫描"
 }

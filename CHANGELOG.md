@@ -8,6 +8,14 @@ All notable changes to ARACHNE. Versions follow [Semantic Versioning](https://se
 
 Each release is tagged in git as `vX.Y.Z`. The running version is shown at the bottom right of the app and printed when the server starts.
 
+## [2.17.0] - 2026-12-13
+
+### Added
+- **The ARACHNE logo takes you home.** Clicking the logo or name in the top left (or Tab to it and press Enter) goes back to a blank scan home page: the report and graph are cleared, the search box is emptied and focused, and you're on the Scanner tab. A scan that is still running keeps running and stays in History.
+
+### Changed
+- **Accounts found cards open the profile.** On username and email reports, clicking an account card now opens that account's profile page in a new browser tab, instead of selecting the account and leading to another scan. The whole card is the link (opened safely: `noopener noreferrer`, only `http(s)` links). Cards without a web link are no longer clickable.
+
 ## [2.16.0] - 2026-12-07
 
 ### Added
