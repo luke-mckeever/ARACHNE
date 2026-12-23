@@ -34,6 +34,24 @@ def rdap_emails(entities, roles=None, out=None, depth=0):
     return out
 
 
+def rdap_phones(entities, out=None, depth=0):
+    """Walk RDAP entities collecting (role, phone) from their vCards (voice numbers, not fax)."""
+    out = [] if out is None else out
+    for ent in entities or []:
+        rls = ",".join(ent.get("roles") or [])
+        vc = ent.get("vcardArray")
+        if isinstance(vc, list) and len(vc) > 1:
+            for item in vc[1]:
+                if isinstance(item, list) and len(item) > 3 and item[0] == "tel" and isinstance(item[3], str):
+                    kinds = (item[1] or {}).get("type") if isinstance(item[1], dict) else None
+                    kinds = [kinds] if isinstance(kinds, str) else (kinds or [])
+                    if "fax" not in kinds:
+                        out.append((rls, item[3]))
+        if depth < 3:
+            rdap_phones(ent.get("entities"), out, depth + 1)
+    return out
+
+
 @module("ipapi", "IP-API Geolocation", types=IP, provider="ip-api", rate=40,
         category="Network & Geo", sample="8.8.8.8",
         desc="Geolocation, ISP, organisation, ASN, hosting/proxy flags. Free, no key.")

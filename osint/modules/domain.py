@@ -7,7 +7,7 @@ from concurrent.futures import ThreadPoolExecutor
 from .. import entities as E
 from ..registry import DNS_TYPES, ModuleError, NotFound, module
 from ..util import HttpError, friendly_error
-from .ip import rdap_emails
+from .ip import rdap_emails, rdap_phones
 
 DOM = ["domain"]
 
@@ -121,6 +121,10 @@ def rdap_domain(e, ctx, r):
         if name and "registrant" in role and "redact" not in name.lower() and "privacy" not in name.lower():
             r.add("org", name, "registrant")
     r.table("Contacts", ["Role", "Name", "Email"], contacts)
+    for role, tel in rdap_phones(d.get("entities")):
+        # the domain owner's own numbers only: the registrar's abuse line is on every domain it sells
+        if ("registrant" in role or "administrative" in role or "technical" in role) and "registrar" not in role:
+            r.add("phone", tel, "registrant_phone")
     for n in ns[:ctx.max_children]:
         r.add("domain", n, "ns")
     if reg != e.value:

@@ -8,6 +8,23 @@ All notable changes to ARACHNE. Versions follow [Semantic Versioning](https://se
 
 Each release is tagged in git as `vX.Y.Z`. The running version is shown at the bottom right of the app and printed when the server starts.
 
+## [2.18.0] - 2026-12-23
+
+### Added
+- **Phone numbers as an indicator type, from any country.** Paste a phone number in the search box, a bulk scan or "Add indicator" and ARACHNE detects it, like an IP or an email. Every ITU country calling code is known (about 245 countries and territories plus international freephone and satellite numbers), so `+44 20 7946 0958`, `0044 7700 900123`, `+91 98765 43210`, `+55 11 91234-5678`, `+234 803 123 4567`, `tel:+1-202-555-0123;ext=5` and `+44 (0)20 7946 0958` all work. Spaces, dashes, dots, brackets, `tel:`/`callto:` links and extensions (`x45`, `ext. 12`) are handled, and numbers are stored in international E.164 form (`+442079460958`).
+- **Default country** (Settings → Pivoting → Phone numbers): numbers written without a country code, like `07700 900123` or `(202) 555-0123`, are read as numbers in that country (with the national trunk prefix such as the leading 0 removed where that country uses one). With no default country they're kept as typed and the report says to add the country code. A bare run of 8–15 digits is treated as a phone number; shorter ones are still usernames.
+- **Five phone sources** (new "Phone" category in Settings → Modules):
+  - **Phone Number Analysis** (no key, works offline): country (including which NANP area codes are Canada or a Caribbean country, Kazakhstan vs Russia on +7, Jersey/Guernsey/Isle of Man on +44), calling code, national number, whether the length is possible for that country, toll-free/premium-rate/mobile hints, and links to WhatsApp, Telegram, Truecaller, Sync.ME, Tellows spam reports and Google. Premium-rate numbers are rated suspicious.
+  - **IPQualityScore Phone Reputation** (your existing IPQualityScore key): fraud score, recent abuse, spammer, risky, leaked, VoIP, prepaid, do-not-call, carrier, line type and location. Recent abuse or a fraud score of 85+ is malicious, 75+ (or spammer/risky) is suspicious.
+  - **Veriphone** (new free API key, 1,000 lookups a month): valid or not, carrier, line type (mobile, landline, VoIP, toll-free…), region and the number's formats.
+  - **FTC Do Not Call Complaints** (no key, US and Canadian +1 numbers): how many times people reported the number to the US Federal Trade Commission for unwanted calls or robocalls in the last two weeks, how many were robocalls, on which days, the subjects ("Reducing your debt", "Imposters"…) and the states they were reported from. It reads the FTC's public daily complaint lists (https://www.ftc.gov/DNCData, about 10 files, downloaded once a day and kept in memory). 1–9 complaints is suspicious, 10 or more malicious. The FTC doesn't verify reports and caller IDs can be spoofed.
+  - **SkipCalls Spam Check** (no key, +1 numbers): whether the number is among the ~9 million reported numbers in SkipCalls' database, and as what. Scam numbers are suspicious (70), telemarketing, finance, debt-collector, survey and sales callers mildly suspicious (30–40); numbers listed only as "other" or "unknown" (which includes many real businesses) get no verdict.
+- RDAP/WHOIS (Domain) adds the registrant's, admin's and tech contact's phone numbers to the report as related indicators (the registrar's own abuse line is left out, it's on every domain).
+- Extract from text finds phone numbers: international ones (`+…`, `tel:`) anywhere, national ones only after a label such as "Tel:", "Phone" or "Mobile", so order numbers and dates aren't picked up.
+- Manual lookups for phone numbers (WhatsApp, Telegram, Sync.ME, Tellows, IPQS, IntelX, Google), and a new `{digits}` placeholder for your own lookup links.
+- Phone numbers have their own colour and `TEL` badge in the graph, and are included in copied/exported IOC lists. Translated into all 10 other languages.
+- Tests: `tests/test_phone.py`.
+
 ## [2.17.0] - 2026-12-13
 
 ### Added

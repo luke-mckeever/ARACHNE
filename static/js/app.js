@@ -569,7 +569,7 @@ function select(id, center = true) {
 }
 function tchip(t) { return `<span class="tchip" style="color:${tc(t)};border-color:${hexA(tc(t), 0.45)};background:${hexA(tc(t), 0.1)}">${esc(typeLabel(t))}</span>`; }
 function vbadge(v, score) { return v ? `<span class="vbadge ${v}">${v}${score && v !== "clean" ? " · " + score : ""}</span>` : `<span class="vbadge">no verdict</span>`; }
-function fillTpl(url, v) { return url.replaceAll("{value}", v).replaceAll("{enc}", encodeURIComponent(v)).replaceAll("{b64}", encodeURIComponent(b64(v))); }
+function fillTpl(url, v) { return url.replaceAll("{value}", v).replaceAll("{enc}", encodeURIComponent(v)).replaceAll("{b64}", encodeURIComponent(b64(v))).replaceAll("{digits}", String(v).replace(/\D/g, "")); }
 
 function renderDetails() {
   if (S.view === "shield") { window.Intel?.renderSoon(); return; }
@@ -825,7 +825,7 @@ function reportEmptyHTML() {
       <path d="M100 4v192M4 100h192M32 32l136 136M168 32 32 168" stroke-width=".6" opacity=".45"/></g>
       <circle cx="100" cy="100" r="5" fill="currentColor"/></svg>
     <h1>Scan an IOC.</h1>
-    <p>Paste an IP, domain, URL, file hash, email, username, ASN or CVE above. ARACHNE checks it against every enabled source and builds one report: a verdict from each service, the details behind it, and any related indicators you can pivot on.</p>
+    <p>Paste an IP, domain, URL, file hash, email, phone number, username, ASN or CVE above. ARACHNE checks it against every enabled source and builds one report: a verdict from each service, the details behind it, and any related indicators you can pivot on.</p>
     <div class="examples">${CFG.examples.map(([k, v]) => `<button data-ex="${esc(v)}"><b>${k}</b>${esc(v)}</button>`).join("")}</div>
     <p class="hint rep-extract">Got a phishing email, a threat report or logs? <a href="#" data-open-extract>Extract every IOC from it</a> and scan them in one go.</p>
     <p class="hint">${enabled} of ${S.meta?.modules.length || 0} sources enabled · ${keys} of ${S.meta?.api_keys.length || 0} API keys configured · <a href="#" data-open-settings="keys">Add API keys</a></p>
@@ -913,7 +913,7 @@ function reportHTML() {
   return `<div class="rep">${iocBarHTML(n)}${head}${tiles}${accountsHTML(n, busy)}${table}<div class="rep-cols"><div>${findings}</div><div>${window.Intel ? Intel.reportSection(n) : ""}${relatedHTML(n)}${manualHTML(n)}</div></div></div>`;
 }
 // every indicator in the scan as a plain list, one per line, grouped by type (riskiest first in each type)
-const IOC_ORDER = ["ipv4", "ipv6", "domain", "url", "email", "hash", "asn", "cve", "username", "malware"];
+const IOC_ORDER = ["ipv4", "ipv6", "domain", "url", "email", "phone", "hash", "asn", "cve", "username", "malware"];
 function allIocs(minScore = null, defanged = false) {
   const nodes = [...S.nodes.values()].filter((n) => IOC_ORDER.includes(n.type) && (minScore == null || (riskOf(n.id).score ?? 0) >= minScore));
   const rank = (n) => riskOf(n.id).score ?? (VRANK[n.verdict] || 0) - 10;
@@ -1206,7 +1206,7 @@ function focusNode(id) {
 }
 async function addIndicator(parent) {
   const pn = parent && S.nodes.get(parent);
-  const v = await promptDialog({ title: pn ? "Add linked indicator" : "Add indicator", label: pn ? `Will be linked to ${pn.value}` : "Added to the current graph as a new seed", placeholder: "IP, domain, email, username…" });
+  const v = await promptDialog({ title: pn ? "Add linked indicator" : "Add indicator", label: pn ? `Will be linked to ${pn.value}` : "Added to the current graph as a new seed", placeholder: "IP, domain, email, phone, username…" });
   if (!v) return;
   try {
     const r = await api(`/api/scan/${S.scanId}/add`, { body: { value: v, parent: parent || null } });
@@ -1518,7 +1518,7 @@ async function doExport(kind) {
   }
   if (kind === "iocs" || kind === "iocsdefanged") {
     const dv = (n) => kind === "iocsdefanged" ? defangNode(n) : n.value;
-    const order = ["ipv4", "ipv6", "domain", "url", "email", "hash", "asn", "cve", "username", "malware"];
+    const order = ["ipv4", "ipv6", "domain", "url", "email", "phone", "hash", "asn", "cve", "username", "malware"];
     let out = `# ARACHNE IOC export — ${S.title}\n# ${new Date().toISOString()}\n`;
     for (const t of order) {
       const list = nodes.filter((n) => n.type === t).sort((a, b) => (VRANK[b.verdict] || 0) - (VRANK[a.verdict] || 0));

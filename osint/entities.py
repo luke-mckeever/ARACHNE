@@ -4,6 +4,8 @@ import ipaddress
 import re
 from urllib.parse import urlsplit
 
+from . import phone as P
+
 # type -> display metadata. "pivotable" types can be expanded with modules.
 TYPES = {
     "ipv4":     {"label": "IPv4",      "pivotable": True},
@@ -12,6 +14,7 @@ TYPES = {
     "url":      {"label": "URL",       "pivotable": True},
     "email":    {"label": "Email",     "pivotable": True},
     "username": {"label": "Username",  "pivotable": True},
+    "phone":    {"label": "Phone number", "pivotable": True},
     "hash":     {"label": "File hash", "pivotable": True},
     "asn":      {"label": "ASN",       "pivotable": True},
     "cve":      {"label": "CVE",       "pivotable": True},
@@ -103,11 +106,15 @@ def hash_kind(h: str) -> str:
     return {32: "md5", 40: "sha1", 64: "sha256"}.get(len(h), "hash")
 
 
-def detect(raw: str):
-    """Return (type, normalised value) or (None, raw)."""
+def detect(raw: str, region=None):
+    """Return (type, normalised value) or (None, raw). `region`: ISO country code used for phone numbers
+    written without a country code (the "default country" setting)."""
     v = refang(raw)
     if not v:
         return None, raw
+    if re.match(r"^(?:tel|callto|sms):", v, re.I):
+        ph = P.parse(v, region)
+        return ("phone", ph) if ph else (None, v)
     if re.match(r"^[a-z][a-z0-9+.\-]*://", v, re.I):
         return "url", normalize("url", v)
     if is_ip(v):
@@ -122,6 +129,9 @@ def detect(raw: str):
         return "hash", v.lower()
     if RE_TECHNIQUE.match(v):
         return "technique", v.upper()
+    ph = P.parse(v, region)
+    if ph:
+        return "phone", ph
     if RE_ATTACK_ID.match(v):
         return ATTACK_ID_TYPE[v[0].upper()], v.upper()
     if "/" in v and RE_DOMAIN.match(v.split("/", 1)[0]):
@@ -133,7 +143,7 @@ def detect(raw: str):
     return None, v
 
 
-def normalize(etype: str, value):
+def normalize(etype: str, value, region=None):
     """Normalise a value for a given type; returns None when invalid."""
     if value is None:
         return None
@@ -172,6 +182,8 @@ def normalize(etype: str, value):
         return f"AS{m.group(1)}" if m else None
     if etype == "cve":
         return v.upper() if RE_CVE.match(v) else None
+    if etype == "phone":
+        return P.parse(v, region, strict=False)
     if etype == "username":
         v = v.lstrip("@")
         return v if RE_USERNAME.match(v) else None

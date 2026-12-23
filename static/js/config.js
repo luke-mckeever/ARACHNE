@@ -1,18 +1,18 @@
 /* Default UI configuration — everything here is overridable from Settings. */
 window.CFG = {
   glyph: {
-    ipv4: "IP", ipv6: "IP6", domain: "DOM", url: "URL", email: "@", username: "USR",
+    ipv4: "IP", ipv6: "IP6", domain: "DOM", url: "URL", email: "@", username: "USR", phone: "TEL",
     hash: "#", asn: "AS", cve: "CVE", malware: "MAL", actor: "APT", campaign: "CMP", technique: "TTP",
     account: "ACC", org: "ORG",
   },
   typeColors: {
     ipv4: "#5b9cf5", ipv6: "#5b9cf5", domain: "#a78bfa", url: "#38bdf8", email: "#f472b6",
-    username: "#facc15", hash: "#fb7185", asn: "#94a3b8", cve: "#fb923c", malware: "#ef4444",
+    username: "#facc15", phone: "#4ade80", hash: "#fb7185", asn: "#94a3b8", cve: "#fb923c", malware: "#ef4444",
     actor: "#e879f9", campaign: "#c084fc", technique: "#2dd4bf",
     account: "#34d399", org: "#a8a29e",
   },
   plural: {
-    ipv4: "IPv4s", ipv6: "IPv6s", domain: "Domains", url: "URLs", email: "Emails", username: "Usernames",
+    ipv4: "IPv4s", ipv6: "IPv6s", domain: "Domains", url: "URLs", email: "Emails", username: "Usernames", phone: "Phone numbers",
     hash: "File hashes", asn: "ASNs", cve: "CVEs", malware: "Malware families", actor: "Threat actors",
     campaign: "Campaigns", technique: "ATT&CK techniques", account: "Accounts", org: "Orgs",
   },
@@ -37,9 +37,9 @@ window.CFG = {
   },
   examples: [
     ["ip", "185.220.101.1"], ["domain", "example.com"], ["email", "someone@example.com"],
-    ["user", "torvalds"], ["url", "https://example.com/login"], ["cve", "CVE-2021-44228"],
+    ["user", "torvalds"], ["url", "https://example.com/login"], ["cve", "CVE-2021-44228"], ["phone", "+44 20 7946 0958"],
   ],
-  // {value} raw, {enc} URL-encoded, {b64} base64
+  // {value} raw, {enc} URL-encoded, {b64} base64, {digits} digits only
   links: [
     { name: "VirusTotal", types: ["ipv4", "ipv6"], url: "https://www.virustotal.com/gui/ip-address/{value}" },
     { name: "AbuseIPDB", types: ["ipv4", "ipv6"], url: "https://www.abuseipdb.com/check/{value}" },
@@ -77,9 +77,9 @@ window.CFG = {
     { name: "Have I Been Pwned", types: ["email"], url: "https://haveibeenpwned.com/account/{enc}" },
     { name: "Epieos", types: ["email"], url: "https://epieos.com/?q={enc}" },
     { name: "Hunter", types: ["email"], url: "https://hunter.io/email-verifier/{enc}" },
-    { name: "IntelX", types: ["email", "domain", "username"], url: "https://intelx.io/?s={enc}" },
+    { name: "IntelX", types: ["email", "domain", "username", "phone"], url: "https://intelx.io/?s={enc}" },
     { name: "DeHashed", types: ["email", "username"], url: "https://dehashed.com/search?query={enc}" },
-    { name: "Google \"exact\"", types: ["email", "username", "org"], url: "https://www.google.com/search?q=%22{enc}%22" },
+    { name: "Google \"exact\"", types: ["email", "username", "phone", "org"], url: "https://www.google.com/search?q=%22{enc}%22" },
 
     { name: "WhatsMyName", types: ["username"], url: "https://whatsmyname.app/?q={enc}" },
     { name: "Instant Username", types: ["username"], url: "https://instantusername.com/?q={enc}" },
@@ -89,6 +89,12 @@ window.CFG = {
     { name: "TikTok", types: ["username"], url: "https://www.tiktok.com/@{value}" },
     { name: "Reddit", types: ["username"], url: "https://www.reddit.com/user/{value}" },
     { name: "YouTube", types: ["username"], url: "https://www.youtube.com/@{value}" },
+
+    { name: "WhatsApp", types: ["phone"], url: "https://wa.me/{digits}" },
+    { name: "Telegram", types: ["phone"], url: "https://t.me/+{digits}" },
+    { name: "Sync.ME", types: ["phone"], url: "https://sync.me/search/?number={digits}" },
+    { name: "Tellows", types: ["phone"], url: "https://www.tellows.com/num/{enc}" },
+    { name: "IPQS phone lookup", types: ["phone"], url: "https://www.ipqualityscore.com/free-phone-number-lookup/lookup/{enc}" },
 
     { name: "VirusTotal", types: ["hash"], url: "https://www.virustotal.com/gui/file/{value}" },
     { name: "MalwareBazaar", types: ["hash"], url: "https://bazaar.abuse.ch/browse.php?search={enc}" },

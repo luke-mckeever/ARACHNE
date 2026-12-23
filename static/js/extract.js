@@ -178,6 +178,20 @@ const XT = (() => {
       const v = ipv6Norm(c);
       if (v && v !== "::") add("ipv6", v, m.index, privateIp("ipv6", v) ? "private" : null);
     }
+    // phone numbers: international ones (+44 20 7946 0958, tel:+1-202-555-0123) anywhere, and national ones only
+    // after a label ("Tel: 020 7946 0958", "Phone 07700 900123"), so order numbers and dates aren't picked up
+    rest = masked();
+    for (const m of rest.matchAll(/(?<![\w+])(?:tel:\s*)?(\+\d[\d\s.()\u2010-\u2015-]{5,22}\d)(?![\w])/gi)) {
+      const digits = m[1].replace(/\(0\)/g, "").replace(/\D/g, "");
+      if (digits.length < 7 || digits.length > 15) continue;
+      blank(m[0], m.index);
+      add("phone", "+" + digits, m.index);
+    }
+    rest = masked();
+    for (const m of rest.matchAll(/\b(?:tel(?:ephone)?|phone|mobile|mob|cell|fax|whatsapp|call(?: us)?)\b\.?\s*(?:no\.?|number|#)?\s*[:\-]?\s*(\(?0[\d\s.()-]{6,18}\d)(?![\w])/gi)) {
+      const digits = m[1].replace(/\D/g, "");
+      if (digits.length >= 7 && digits.length <= 15) add("phone", m[1].replace(/\s+/g, " ").trim(), m.index + m[0].indexOf(m[1]));
+    }
     for (const m of text.matchAll(/(?<![0-9a-z])([0-9a-f]{64}|[0-9a-f]{40}|[0-9a-f]{32})(?![0-9a-z])/gi)) {
       const v = m[1].toLowerCase();
       if (/[a-f]/.test(v) && /\d/.test(v) && !/^(.)\1+$/.test(v)) add("hash", v, m.index);
@@ -203,7 +217,7 @@ const XT = (() => {
 })();
 
 // ------------------------------------------------------------------ dialog
-const XT_ORDER = ["url", "domain", "ipv4", "ipv6", "email", "hash", "cve", "asn"];
+const XT_ORDER = ["url", "domain", "ipv4", "ipv6", "email", "phone", "hash", "cve", "asn"];
 const XT_REASON = { private: "private IP", known: "well-known", file: "file name?", package: "package name?", mine: "on your list" };
 const XS = { items: [], picked: new Map(), types: new Set(), text: null };
 const xtStore = {

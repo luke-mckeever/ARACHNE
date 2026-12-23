@@ -281,8 +281,8 @@
 "Parallel per provider": "Parallel per aanbieder",
 "Paste": "Plakken",
 "Paste a list of IOCs, or load or drop a .txt / .csv file. Anything separated by new lines, commas, spaces or semicolons works, and defanged values like <0>hxxp://</0> and <1>[.]</1> are fine. You get one combined report, sorted by risk.": "Plak een lijst met IOC's, of laad of sleep een .txt- / .csv-bestand. Alles gescheiden door nieuwe regels, komma's, spaties of puntkomma's werkt, en onschadelijk gemaakte waarden zoals <0>hxxp://</0> en <1>[.]</1> zijn prima. Je krijgt één gecombineerd rapport, gesorteerd op risico.",
-"Paste an IOC (defanged is fine): IP · domain · URL · hash · email · username · ASN · CVE — comma-separate for several": "Plak een IOC (onschadelijk gemaakt mag ook): IP · domein · URL · hash · e-mail · gebruikersnaam · ASN · CVE — scheid meerdere met komma's",
-"Paste an IP, domain, URL, file hash, email, username, ASN or CVE above. ARACHNE checks it against every enabled source and builds one report: a verdict from each service, the details behind it, and any related indicators you can pivot on.": "Plak hierboven een IP, domein, URL, bestandshash, e-mail, gebruikersnaam, ASN of CVE. ARACHNE controleert die bij alle ingeschakelde bronnen en maakt één rapport: een oordeel van elke dienst, de details erachter en alle gerelateerde indicatoren waarop je kunt pivoteren.",
+"Paste an IOC (defanged is fine): IP · domain · URL · hash · email · phone · username · ASN · CVE · ATT&CK ID — comma-separate for several": "Plak een IOC (onschadelijk gemaakt mag): IP · domein · URL · hash · e-mail · telefoon · gebruikersnaam · ASN · CVE · ATT&CK-ID — meerdere scheiden met komma's",
+"Paste an IP, domain, URL, file hash, email, phone number, username, ASN or CVE above. ARACHNE checks it against every enabled source and builds one report: a verdict from each service, the details behind it, and any related indicators you can pivot on.": "Plak hierboven een IP, domein, URL, bestandshash, e-mail, telefoonnummer, gebruikersnaam, ASN of CVE. ARACHNE controleert het bij elke ingeschakelde bron en maakt één rapport: een oordeel van elke dienst, de details erachter en alle gerelateerde indicatoren waarop je kunt pivoteren.",
 "Paste an email (headers too), a threat report, logs or a web page, or load or drop the file. ARACHNE pulls out every IP, domain, URL, email, file hash, CVE and ASN in it, defanged ones too, and merges duplicates. Untick anything you don't want scanned. Private IPs and well-known sites start unticked.": "Plak een e-mail (met headers), een dreigingsrapport, logs of een webpagina, of laad of sleep het bestand. ARACHNE haalt elk IP-adres, domein, URL, e-mailadres, bestandshash, CVE en ASN eruit, ook onschadelijk gemaakte, en voegt dubbele samen. Vink uit wat je niet wilt scannen. Privé-IP's en bekende sites staan in het begin uit.",
 "Paste an email (headers too), a threat report, logs or a web page…": "Plak een e-mail (met headers), een dreigingsrapport, logs of een webpagina…",
 "People": "Mensen",
@@ -295,7 +295,7 @@
 "Pivoting is available once the scan has finished": "Pivoteren kan zodra de scan klaar is",
 "Pop-up blocked - allow pop-ups for ARACHNE to export a PDF": "Pop-up geblokkeerd – sta pop-ups toe voor ARACHNE om een PDF te exporteren",
 "Pull every IOC out of an email, a report or logs (X)": "Alle IOC's uit een e-mail, rapport of logs halen (X)",
-"Quick-pivot links shown in the node Lookup tab and right-click menu. Placeholders: <0>{value}</0> raw, <1>{enc}</1> URL-encoded, <2>{b64}</2> base64.": "Snelle pivotlinks in het tabblad Zoeken van een knooppunt en het rechtsklikmenu. Plaatshouders: <0>{value}</0> ruw, <1>{enc}</1> URL-gecodeerd, <2>{b64}</2> base64.",
+"Quick-pivot links shown in the node Lookup tab and right-click menu. Placeholders: <0>{value}</0> raw, <1>{enc}</1> URL-encoded, <2>{b64}</2> base64, <3>{digits}</3> digits only (phone numbers).": "Snelle pivotlinks in het tabblad Zoeken van een knooppunt en het rechtsklikmenu. Plaatshouders: <0>{value}</0> ruw, <1>{enc}</1> URL-gecodeerd, <2>{b64}</2> base64, <3>{digits}</3> alleen cijfers (telefoonnummers).",
 "RUNNING": "BEZIG",
 "Rate": "Limiet",
 "Rate limited": "Limiet bereikt",
@@ -839,5 +839,10 @@
 "Every source has the same weight. A source's own score (for example a detection count or confidence) is shown for reference only: the overall score uses just its verdict. One malicious verdict is enough for at least Medium, because a single trusted blocklist hit matters even when other sources haven't seen the IOC.": "Elke bron weegt even zwaar. De eigen score van een bron (bijvoorbeeld een aantal detecties of een betrouwbaarheid) staat er alleen ter referentie: de totaalscore gebruikt alleen het oordeel. Eén kwaadaardig oordeel is genoeg voor minstens Gemiddeld, omdat een treffer op een betrouwbare blokkeerlijst telt, ook als andere bronnen de IOC niet kennen.",
 "Close": "Sluiten",
 "Sources with a verdict": "Bronnen met een oordeel",
-"New scan": "Nieuwe scan"
+"New scan": "Nieuwe scan",
+"Phone number": "Telefoonnummer",
+"Phone numbers": "Telefoonnummers",
+"Default country": "Standaardland",
+"Numbers you type without a country code (like 07700 900123) are read as numbers in this country. Numbers starting with + or 00 always keep their own country.": "Nummers die je zonder landcode typt (zoals 07700 900123) worden gelezen als nummers in dit land. Nummers die met + of 00 beginnen houden altijd hun eigen land.",
+"None - keep the number as typed": "Geen – nummer laten zoals getypt"
 }

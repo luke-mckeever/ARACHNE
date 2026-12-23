@@ -17,6 +17,7 @@ from urllib.parse import parse_qs, urlsplit
 
 from osint import VERSION
 from osint import entities as E
+from osint import phone as PHONE
 from osint import modules  # noqa: F401  (registers modules)
 from osint.engine import ScanManager
 from osint.registry import MODULES, Ctx, Entity, MissingKey, NotFound, Result
@@ -39,15 +40,16 @@ mimetypes.add_type("text/css", ".css")
 
 def parse_seeds(text, forced_type=None):
     seeds, bad = [], []
+    region = (settings.get().get("phone") or {}).get("default_country") or None
     for raw in re.split(r"[\n,;]+", text or ""):
         raw = raw.strip()
         if not raw:
             continue
         if forced_type and forced_type != "auto":
-            v = E.normalize(forced_type, raw)
+            v = E.normalize(forced_type, raw, region)
             (seeds.append((forced_type, v)) if v else bad.append(raw))
             continue
-        t, v = E.detect(raw)
+        t, v = E.detect(raw, region)
         (seeds.append((t, v)) if t else bad.append(raw))
     return seeds, bad
 
@@ -154,7 +156,7 @@ class Handler(BaseHTTPRequestHandler):
                 "version": VERSION, "types": E.TYPES,
                 "modules": [m.meta() for m in MODULES.values()],
                 "api_keys": API_KEYS, "sites": SITES, "default_noise": DEFAULT_NOISE,
-                "tls_extra_roots": TLS_EXTRA_ROOTS,
+                "tls_extra_roots": TLS_EXTRA_ROOTS, "phone_countries": PHONE.countries(),
             })
         if key == ("GET", "/api/settings"):
             return self.send_json(settings.public())

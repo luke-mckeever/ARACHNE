@@ -281,8 +281,8 @@
 "Parallel per provider": "每个服务商的并发数",
 "Paste": "粘贴",
 "Paste a list of IOCs, or load or drop a .txt / .csv file. Anything separated by new lines, commas, spaces or semicolons works, and defanged values like <0>hxxp://</0> and <1>[.]</1> are fine. You get one combined report, sorted by risk.": "粘贴 IOC 列表，或加载、拖入 .txt / .csv 文件。换行、逗号、空格或分号分隔均可，像 <0>hxxp://</0> 和 <1>[.]</1> 这样的去活化值也可以。你会得到一份按风险排序的合并报告。",
-"Paste an IOC (defanged is fine): IP · domain · URL · hash · email · username · ASN · CVE — comma-separate for several": "粘贴一个 IOC（可使用去活化格式）：IP · 域名 · URL · 哈希 · 邮箱 · 用户名 · ASN · CVE — 多个请用逗号分隔",
-"Paste an IP, domain, URL, file hash, email, username, ASN or CVE above. ARACHNE checks it against every enabled source and builds one report: a verdict from each service, the details behind it, and any related indicators you can pivot on.": "在上方粘贴 IP、域名、URL、文件哈希、邮箱、用户名、ASN 或 CVE。ARACHNE 会用所有已启用的来源进行核查，并生成一份报告：每个服务的判定、判定背后的详情，以及可供关联分析的相关指标。",
+"Paste an IOC (defanged is fine): IP · domain · URL · hash · email · phone · username · ASN · CVE · ATT&CK ID — comma-separate for several": "粘贴 IOC（去危化写法也可以）：IP · 域名 · URL · 哈希 · 邮箱 · 电话 · 用户名 · ASN · CVE · ATT&CK ID — 多个用逗号分隔",
+"Paste an IP, domain, URL, file hash, email, phone number, username, ASN or CVE above. ARACHNE checks it against every enabled source and builds one report: a verdict from each service, the details behind it, and any related indicators you can pivot on.": "在上方粘贴 IP、域名、URL、文件哈希、邮箱、电话号码、用户名、ASN 或 CVE。ARACHNE 会在所有已启用的来源中检查，并生成一份报告：每个服务的判定、背后的详情，以及可以继续追踪的相关指标。",
 "Paste an email (headers too), a threat report, logs or a web page, or load or drop the file. ARACHNE pulls out every IP, domain, URL, email, file hash, CVE and ASN in it, defanged ones too, and merges duplicates. Untick anything you don't want scanned. Private IPs and well-known sites start unticked.": "粘贴邮件（包括邮件头）、威胁报告、日志或网页，或加载或拖入文件。ARACHNE 会提取其中的所有 IP、域名、URL、邮箱、文件哈希、CVE 和 ASN（包括已去活化的），并合并重复项。取消勾选不想扫描的内容。私有 IP 和知名网站默认不勾选。",
 "Paste an email (headers too), a threat report, logs or a web page…": "粘贴邮件（包括邮件头）、威胁报告、日志或网页…",
 "People": "人物",
@@ -295,7 +295,7 @@
 "Pivoting is available once the scan has finished": "扫描完成后才能进行关联分析",
 "Pop-up blocked - allow pop-ups for ARACHNE to export a PDF": "弹出窗口被拦截——请允许 ARACHNE 的弹出窗口以导出 PDF",
 "Pull every IOC out of an email, a report or logs (X)": "从邮件、报告或日志中提取所有 IOC（X）",
-"Quick-pivot links shown in the node Lookup tab and right-click menu. Placeholders: <0>{value}</0> raw, <1>{enc}</1> URL-encoded, <2>{b64}</2> base64.": "显示在节点“查询”标签页和右键菜单中的快速关联链接。占位符：<0>{value}</0> 原始值，<1>{enc}</1> URL 编码，<2>{b64}</2> base64。",
+"Quick-pivot links shown in the node Lookup tab and right-click menu. Placeholders: <0>{value}</0> raw, <1>{enc}</1> URL-encoded, <2>{b64}</2> base64, <3>{digits}</3> digits only (phone numbers).": "显示在节点“查询”标签页和右键菜单中的快速关联链接。占位符：<0>{value}</0> 原始值，<1>{enc}</1> URL 编码，<2>{b64}</2> base64，<3>{digits}</3> 仅数字（电话号码）。",
 "RUNNING": "运行中",
 "Rate": "速率",
 "Rate limited": "受限速",
@@ -839,5 +839,10 @@
 "Every source has the same weight. A source's own score (for example a detection count or confidence) is shown for reference only: the overall score uses just its verdict. One malicious verdict is enough for at least Medium, because a single trusted blocklist hit matters even when other sources haven't seen the IOC.": "每个来源的权重相同。来源自身的评分（例如检出数或置信度）仅供参考：总体评分只使用它的判定。只要有一个恶意判定，至少就是“中”，因为可信黑名单的命中很重要，即使其他来源没见过该 IOC。",
 "Close": "关闭",
 "Sources with a verdict": "给出判定的来源",
-"New scan": "新扫描"
+"New scan": "新扫描",
+"Phone number": "电话号码",
+"Phone numbers": "电话号码",
+"Default country": "默认国家/地区",
+"Numbers you type without a country code (like 07700 900123) are read as numbers in this country. Numbers starting with + or 00 always keep their own country.": "不带国家代码输入的号码（如 07700 900123）按此国家/地区的号码解析。以 + 或 00 开头的号码始终保留其本身的国家/地区。",
+"None - keep the number as typed": "无 - 保持输入原样"
 }

@@ -18,7 +18,7 @@ Run it yourself in a minute, or use it online at **[arachne-app.site](https://ar
 
 ## About
 
-Give ARACHNE an IP address, domain, URL, email address, username, file hash, ASN or CVE (defanged values like `hxxps://evil[.]com` are fine). It looks the indicator up across every enabled source at once and builds one scan report: a 0 to 100 risk score, how many sources flag it, each source's verdict and the full details behind them.
+Give ARACHNE an IP address, domain, URL, email address, phone number, username, file hash, ASN or CVE (defanged values like `hxxps://evil[.]com` are fine). It looks the indicator up across every enabled source at once and builds one scan report: a 0 to 100 risk score, how many sources flag it, each source's verdict and the full details behind them.
 
 From there you can pivot to everything the sources turned up (hostnames, IPs, hashes, malware, threat actors), see it all as a graph, find out which threat actors and ATT&CK techniques the scan points to, and export detection rules for your SIEM. I built it to stop copy-pasting the same IOC between VirusTotal, AbuseIPDB, Shodan and a dozen other tabs.
 
@@ -58,7 +58,7 @@ The app has three parts, shown as tabs at the top:
 
 - **IOC scan report:** risk score and grade, a ring showing how many sources flag the IOC, a verdict table with one row per source and the full findings, filling in live as each lookup finishes.
 - **Accounts found as platform cards:** username and email reports show every account found on another platform as a card with the platform's name and icon, its category and an open-profile link; account nodes in the graph show the same icon.
-- **Every common indicator type:** IPv4/IPv6, domain, URL, email, username, file hash (MD5/SHA-1/SHA-256), ASN and CVE, plus threat actors, malware families and ATT&CK IDs. The type is detected for you and defanged values are refanged.
+- **Every common indicator type:** IPv4/IPv6, domain, URL, email, phone number (any country), username, file hash (MD5/SHA-1/SHA-256), ASN and CVE, plus threat actors, malware families and ATT&CK IDs. The type is detected for you and defanged values are refanged.
 - **Overall risk score:** every IOC gets a 0 to 100 score and a grade (Critical, High, Medium, Low, Clean) combined from the per-source verdicts.
 - **Bulk scans:** paste, upload or drop up to 500 IOCs and get one triage report sorted by risk, with a filter and one-click copy of the flagged IOCs.
 - **Extract IOCs from text:** paste a phishing email (headers too), a threat report or logs and ARACHNE pulls out every indicator, defanged ones included. Private IPs and well-known sites start unticked.
@@ -123,11 +123,13 @@ To move your keys to a new machine or a fresh clone, use **Export keys** to save
 
 ## Sources
 
-**No key needed:** MITRE ATT&CK and threat actors (built in, offline), DNS, RDAP/WHOIS, crt.sh, Wayback Machine, Mnemonic passive DNS, Shodan InternetDB, ip-api, SANS ISC, Tor exit list, AlienVault OTX, OpenPhish, CIRCL hashlookup, RIPEstat, NVD/CISA KEV, Gravatar, GitHub, Keybase, Hacker News, LeakCheck, and a username check across ~40 sites.
+**No key needed:** MITRE ATT&CK and threat actors (built in, offline), DNS, RDAP/WHOIS, crt.sh, Wayback Machine, Mnemonic passive DNS, Shodan InternetDB, ip-api, SANS ISC, Tor exit list, AlienVault OTX, OpenPhish, CIRCL hashlookup, RIPEstat, NVD/CISA KEV, Gravatar, GitHub, Keybase, Hacker News, LeakCheck, a username check across ~40 sites, phone number analysis (country, calling code, possible length; offline), and for US numbers the FTC's robocall complaint lists and SkipCalls.
 
 **Free key that adds more:** GreyNoise Community, urlscan.io, Pulsedive, IPinfo, OTX, NVD and GitHub work without a key but give more (or more requests) with one.
 
-**API key:** VirusTotal, AbuseIPDB, MalwareBazaar / URLhaus / ThreatFox (one abuse.ch key), Shodan, IPQualityScore, SecurityTrails, Hunter.io, Have I Been Pwned, EmailRep, Google Safe Browsing, Hybrid Analysis.
+**API key:** VirusTotal, AbuseIPDB, MalwareBazaar / URLhaus / ThreatFox (one abuse.ch key), Shodan, IPQualityScore (IPs and phone numbers), Veriphone (phone numbers), SecurityTrails, Hunter.io, Have I Been Pwned, EmailRep, Google Safe Browsing, Hybrid Analysis.
+
+**Phone numbers** from any country work: `+44 20 7946 0958`, `0044 7700 900123`, `tel:+1-202-555-0123`, `+55 11 91234-5678` and so on. Numbers written without a country code (`07700 900123`) are scanned as typed, or as numbers in your **Default country** if you pick one under **Settings → Pivoting**.
 
 Every module has a **Test** button in Settings, so you can check a key works before running a scan.
 

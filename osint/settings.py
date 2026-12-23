@@ -19,7 +19,8 @@ API_KEYS = [
      "help": "Optional - higher search quota with a key."},
     {"id": "ipinfo", "label": "ipinfo.io token", "url": "https://ipinfo.io/account/token",
      "help": "Optional."},
-    {"id": "ipqs", "label": "IPQualityScore", "url": "https://www.ipqualityscore.com/user/settings"},
+    {"id": "ipqs", "label": "IPQualityScore", "url": "https://www.ipqualityscore.com/user/settings",
+     "help": "One key covers IP and phone number reputation."},
     {"id": "pulsedive", "label": "Pulsedive", "url": "https://pulsedive.com/account/",
      "help": "Optional."},
     {"id": "securitytrails", "label": "SecurityTrails", "url": "https://securitytrails.com/app/account/credentials"},
@@ -30,6 +31,8 @@ API_KEYS = [
      "help": "Optional - a no-scope token raises rate limits from 60 to 5000/hr."},
     {"id": "gsb", "label": "Google Safe Browsing", "url": "https://developers.google.com/safe-browsing/v4/get-started"},
     {"id": "hybrid", "label": "Hybrid Analysis", "url": "https://www.hybrid-analysis.com/my-account?tab=%23api-key-tab"},
+    {"id": "veriphone", "label": "Veriphone", "url": "https://veriphone.io/",
+     "help": "Phone numbers: carrier, line type and region. Free plan: 1,000 lookups a month."},
     {"id": "nvd", "label": "NVD API key", "url": "https://nvd.nist.gov/developers/request-an-api-key",
      "help": "Optional."},
 ]
@@ -81,6 +84,8 @@ DEFAULTS = {
         "verify_tls": True,
     },
     "cache": {"enabled": True, "ttl_hours": 24},
+    # phone numbers typed without a country code (07700 900123) get this country's code; "" = leave them as typed
+    "phone": {"default_country": ""},
     "username_sites": {"disabled": [], "custom": []},
     "ui": {},
 }

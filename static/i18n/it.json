@@ -281,8 +281,8 @@
 "Parallel per provider": "In parallelo per fornitore",
 "Paste": "Incolla",
 "Paste a list of IOCs, or load or drop a .txt / .csv file. Anything separated by new lines, commas, spaces or semicolons works, and defanged values like <0>hxxp://</0> and <1>[.]</1> are fine. You get one combined report, sorted by risk.": "Incolla un elenco di IOC, oppure carica o trascina un file .txt / .csv. Va bene qualsiasi separazione con a capo, virgole, spazi o punti e virgola, e valori neutralizzati come <0>hxxp://</0> e <1>[.]</1> sono accettati. Ottieni un unico report combinato, ordinato per rischio.",
-"Paste an IOC (defanged is fine): IP · domain · URL · hash · email · username · ASN · CVE — comma-separate for several": "Incolla un IOC (anche neutralizzato): IP · dominio · URL · hash · email · nome utente · ASN · CVE — separa più valori con virgole",
-"Paste an IP, domain, URL, file hash, email, username, ASN or CVE above. ARACHNE checks it against every enabled source and builds one report: a verdict from each service, the details behind it, and any related indicators you can pivot on.": "Incolla qui sopra un IP, dominio, URL, hash di file, email, nome utente, ASN o CVE. ARACHNE lo verifica con tutte le fonti attive e crea un unico report: il verdetto di ogni servizio, i dettagli dietro di esso e gli indicatori collegati su cui fare pivot.",
+"Paste an IOC (defanged is fine): IP · domain · URL · hash · email · phone · username · ASN · CVE · ATT&CK ID — comma-separate for several": "Incolla un IOC (anche defanged): IP · dominio · URL · hash · email · telefono · nome utente · ASN · CVE · ID ATT&CK — separa più valori con virgole",
+"Paste an IP, domain, URL, file hash, email, phone number, username, ASN or CVE above. ARACHNE checks it against every enabled source and builds one report: a verdict from each service, the details behind it, and any related indicators you can pivot on.": "Incolla qui sopra un IP, dominio, URL, hash di file, email, numero di telefono, nome utente, ASN o CVE. ARACHNE lo verifica con tutte le fonti attive e crea un unico report: il verdetto di ogni servizio, i dettagli e gli indicatori collegati su cui fare pivot.",
 "Paste an email (headers too), a threat report, logs or a web page, or load or drop the file. ARACHNE pulls out every IP, domain, URL, email, file hash, CVE and ASN in it, defanged ones too, and merges duplicates. Untick anything you don't want scanned. Private IPs and well-known sites start unticked.": "Incolla un'email (con le intestazioni), un report sulle minacce, dei log o una pagina web, oppure carica o trascina il file. ARACHNE estrae ogni IP, dominio, URL, email, hash, CVE e ASN, anche quelli neutralizzati, e unisce i duplicati. Togli la spunta a ciò che non vuoi scansionare. IP privati e siti molto noti partono senza spunta.",
 "Paste an email (headers too), a threat report, logs or a web page…": "Incolla un'email (con le intestazioni), un report sulle minacce, dei log o una pagina web…",
 "People": "Persone",
@@ -295,7 +295,7 @@
 "Pivoting is available once the scan has finished": "Il pivot è disponibile al termine dell'analisi",
 "Pop-up blocked - allow pop-ups for ARACHNE to export a PDF": "Pop-up bloccato: consenti i pop-up per ARACHNE per esportare un PDF",
 "Pull every IOC out of an email, a report or logs (X)": "Estrai ogni IOC da un'email, un report o dei log (X)",
-"Quick-pivot links shown in the node Lookup tab and right-click menu. Placeholders: <0>{value}</0> raw, <1>{enc}</1> URL-encoded, <2>{b64}</2> base64.": "Link di pivot rapido mostrati nella scheda Ricerca del nodo e nel menu del clic destro. Segnaposto: <0>{value}</0> grezzo, <1>{enc}</1> codificato per URL, <2>{b64}</2> base64.",
+"Quick-pivot links shown in the node Lookup tab and right-click menu. Placeholders: <0>{value}</0> raw, <1>{enc}</1> URL-encoded, <2>{b64}</2> base64, <3>{digits}</3> digits only (phone numbers).": "Link di pivot rapido mostrati nella scheda Ricerca del nodo e nel menu del clic destro. Segnaposto: <0>{value}</0> grezzo, <1>{enc}</1> codificato per URL, <2>{b64}</2> base64, <3>{digits}</3> solo cifre (numeri di telefono).",
 "RUNNING": "IN CORSO",
 "Rate": "Limite",
 "Rate limited": "Limite di richieste",
@@ -839,5 +839,10 @@
 "Every source has the same weight. A source's own score (for example a detection count or confidence) is shown for reference only: the overall score uses just its verdict. One malicious verdict is enough for at least Medium, because a single trusted blocklist hit matters even when other sources haven't seen the IOC.": "Ogni fonte ha lo stesso peso. Il punteggio proprio di una fonte (ad esempio un numero di rilevamenti o una confidenza) è mostrato solo come riferimento: il punteggio complessivo usa solo il suo verdetto. Un solo verdetto malevolo basta per almeno Medio, perché una corrispondenza in una blocklist affidabile conta anche se altre fonti non hanno visto l'IOC.",
 "Close": "Chiudi",
 "Sources with a verdict": "Fonti con un verdetto",
-"New scan": "Nuova scansione"
+"New scan": "Nuova scansione",
+"Phone number": "Numero di telefono",
+"Phone numbers": "Numeri di telefono",
+"Default country": "Paese predefinito",
+"Numbers you type without a country code (like 07700 900123) are read as numbers in this country. Numbers starting with + or 00 always keep their own country.": "I numeri scritti senza prefisso internazionale (come 07700 900123) vengono letti come numeri di questo paese. Quelli che iniziano con + o 00 mantengono sempre il proprio paese.",
+"None - keep the number as typed": "Nessuno: lascia il numero come scritto"
 }

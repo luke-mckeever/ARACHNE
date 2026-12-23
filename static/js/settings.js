@@ -117,7 +117,14 @@ function tabPivot() {
     ${field("Shared-hosting threshold", "IPs whose passive DNS shows more hostnames than this are tagged shared-hosting and their neighbours aren't added (0 = off)", num("pivot.shared_host_threshold", p.shared_host_threshold, 0, 10000))}
     ${field("Skip noise", "Don't auto-pivot indicators matching the noise filter (CDNs, big providers, role mailboxes)", sw("pivot.skip_noise", p.skip_noise))}
     ${field("Skip private IPs", "Don't look up RFC1918 / loopback / reserved addresses", sw("pivot.skip_private", p.skip_private))}
-    ${field("Only pivot from flagged", "Only auto-pivot children of indicators rated suspicious or malicious — great for tight threat hunts", sw("pivot.only_flagged", p.only_flagged))}`;
+    ${field("Only pivot from flagged", "Only auto-pivot children of indicators rated suspicious or malicious — great for tight threat hunts", sw("pivot.only_flagged", p.only_flagged))}
+    <h4>Phone numbers</h4>
+    ${field("Default country", "Numbers you type without a country code (like 07700 900123) are read as numbers in this country. Numbers starting with + or 00 always keep their own country.", phoneCountrySelect())}`;
+}
+function phoneCountrySelect() {
+  const cur = (S.settings.phone || {}).default_country || "";
+  const opts = (S.meta.phone_countries || []).map(([iso, name, cc]) => `<option value="${esc(iso)}" ${cur === iso ? "selected" : ""}>${esc(name)} (+${esc(cc)})</option>`).join("");
+  return `<select data-k="phone.default_country" style="width:260px"><option value="" ${cur ? "" : "selected"}>${esc(window.t ? window.t("None - keep the number as typed") : "None - keep the number as typed")}</option>${opts}</select>`;
 }
 function tabNoise() {
   return `<h3>Noise filter</h3><p class="lead">Indicators matching these entries still appear (dimmed) but are never auto-pivoted. One per line. Domains match themselves and all subdomains; words without a dot match anywhere in a hostname (e.g. <span class="mono">awsdns</span>); IPs/CIDRs match addresses; <span class="mono">user:name</span> matches usernames. Lines starting with # are comments.</p>
@@ -139,7 +146,7 @@ function tabSites() {
 function tabLinks() {
   const links = lookupLinks();
   const types = Object.keys(CFG.glyph);
-  return `<h3>Lookup links</h3><p class="lead">Quick-pivot links shown in the node Lookup tab and right-click menu. Placeholders: <span class="mono">{value}</span> raw, <span class="mono">{enc}</span> URL-encoded, <span class="mono">{b64}</span> base64.</p>
+  return `<h3>Lookup links</h3><p class="lead">Quick-pivot links shown in the node Lookup tab and right-click menu. Placeholders: <span class="mono">{value}</span> raw, <span class="mono">{enc}</span> URL-encoded, <span class="mono">{b64}</span> base64, <span class="mono">{digits}</span> digits only (phone numbers).</p>
     <div id="linkRows">${links.map((l) => linkRow(l, types)).join("")}</div>
     <div class="row" style="margin-top:10px"><button class="btn sm" data-act-set="addLink">Add link</button><button class="btn primary sm" data-act-set="saveLinks">Save</button><button class="btn sm ghost" data-act-set="resetLinks">Reset to defaults</button></div>`;
 }
@@ -192,7 +199,7 @@ function tabBackup() {
     ${field("Export settings", "JSON file", '<button class="btn sm" data-act-set="exportNoKeys">Without API keys</button><button class="btn sm ghost" data-act-set="exportKeys">Including API keys</button>')}
     ${field("Import settings", "Merges into current settings", '<input type="file" accept=".json,application/json" id="importFile" class="inp" style="width:auto">')}
     <h4>Reset</h4>
-    ${field("Reset a section", "", ["modules", "pivot", "noise", "network", "cache", "username_sites", "ui"].map((s) => `<button class="btn xs" data-reset="${s}">${s}</button>`).join(" "))}
+    ${field("Reset a section", "", ["modules", "pivot", "noise", "network", "cache", "phone", "username_sites", "ui"].map((s) => `<button class="btn xs" data-reset="${s}">${s}</button>`).join(" "))}
     ${field("Reset everything", "Keeps API keys", '<button class="btn sm danger" data-reset="all">Reset all settings</button>')}`;
 }
 
