@@ -8,6 +8,11 @@ All notable changes to ARACHNE. Versions follow [Semantic Versioning](https://se
 
 Each release is tagged in git as `vX.Y.Z`. The running version is shown at the bottom right of the app and printed when the server starts.
 
+## [2.18.2] - 2026-12-23
+
+### Fixed
+- IPQualityScore Phone Reputation said "API key not configured" when IPQualityScore turned down a key that was set. It now shows IPQualityScore's own message, so you can see what it said.
+
 ## [2.18.1] - 2026-12-23
 
 ### Fixed

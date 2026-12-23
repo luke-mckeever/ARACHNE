@@ -4,7 +4,7 @@ import re
 import urllib.parse
 
 from .. import phone as P
-from ..registry import MissingKey, NotFound, module
+from ..registry import ModuleError, NotFound, module
 
 PH = ["phone"]
 NEED_CC = ("This number has no country code. Scan it as +<country code><number> (for example +44 7700 900123), "
@@ -78,8 +78,9 @@ def ipqs_phone(e, ctx, r):
                      params=params)
     if not d.get("success", True):
         msg = str(d.get("message") or "Lookup failed")
-        if "key" in msg.lower() and ("invalid" in msg.lower() or "missing" in msg.lower()):
-            raise MissingKey(msg)
+        if "key" in msg.lower() or "access" in msg.lower() or "credit" in msg.lower():
+            # a key problem IPQS reports itself: show its own words, not "API key not configured"
+            raise ModuleError(f"IPQualityScore: {msg} - check the IPQualityScore key in Settings > API Keys")
         raise NotFound(msg)
     r.data = d
     r.kv("Valid", d.get("valid"))
