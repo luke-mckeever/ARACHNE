@@ -8,6 +8,12 @@ All notable changes to ARACHNE. Versions follow [Semantic Versioning](https://se
 
 Each release is tagged in git as `vX.Y.Z`. The running version is shown at the bottom right of the app and printed when the server starts.
 
+## [2.18.1] - 2026-12-23
+
+### Fixed
+- An API key added after a scan started was not used by that scan, so re-running a source (for example IPQualityScore or Veriphone on a phone number) still said "API key not configured". Every lookup now uses the keys saved at that moment.
+- The "No valid indicator found" message now lists phone numbers.
+
 ## [2.18.0] - 2026-12-23
 
 ### Added

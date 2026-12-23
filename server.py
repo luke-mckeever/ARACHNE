@@ -180,7 +180,7 @@ class Handler(BaseHTTPRequestHandler):
             b = self.body()
             seeds, bad = parse_seeds(b.get("value", ""), b.get("type"))
             if not seeds:
-                return self.err("No valid indicator found. Supported: IP, domain, URL, email, username, hash, ASN, CVE.")
+                return self.err("No valid indicator found. Supported: IP, domain, URL, email, phone number, username, hash, ASN, CVE.")
             scan = manager.create(seeds, b.get("overrides") or {})
             return self.send_json({"id": scan.id, "seeds": seeds, "invalid": bad})
         if key == ("GET", "/api/scans"):

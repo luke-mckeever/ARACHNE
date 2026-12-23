@@ -317,7 +317,10 @@ class Scan:
                 hit["result"]["cached"] = True
                 return hit["result"], hit["entities"]
         r = Result()
-        ctx = Ctx(self.settings, mod, self.stop_event)
+        # API keys come from the settings saved now, so a key added after the scan started (or before a
+        # re-run in an older scan) is used straight away
+        run_settings = dict(self.settings, api_keys=self.manager.settings.get().get("api_keys", {}))
+        ctx = Ctx(run_settings, mod, self.stop_event)
         t0 = time.time()
         try:
             mod.fn(Entity(node["type"], node["value"]), ctx, r)
